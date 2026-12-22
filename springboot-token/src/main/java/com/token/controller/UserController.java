@@ -2,7 +2,6 @@ package com.token.controller;
 
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
-import cn.dev33.satoken.util.SaResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * @author: laizc
  * @date: 2026/12/22
- * @desc:
+ * @desc: 用户登录，退出
  */
 @RestController
 @RequestMapping("/user")
