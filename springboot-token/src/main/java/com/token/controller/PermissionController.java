@@ -18,7 +18,7 @@ import java.util.List;
 public class PermissionController {
 
     @GetMapping("/check")
-    public String checkPermission(){
+    public List<String> checkPermission(){
         // 获取当前账号权限集合
         List<String> permissionList = StpUtil.getPermissionList();
         // 判断是否含有指定权限
@@ -29,14 +29,14 @@ public class PermissionController {
         StpUtil.checkPermissionAnd("user.add","user.update");
         // 只需要含有一个权限即可
         StpUtil.checkPermissionOr("user.add","user.update1");
-        return "ok";
+        return permissionList;
     }
 
     /**
      * 查看角色
      */
     @GetMapping("/role")
-    public String role() {
+    public List<String> role() {
         // 获取所有的角色
         List<String> roleList = StpUtil.getRoleList();
         // 是否含有该角色
@@ -47,7 +47,7 @@ public class PermissionController {
         StpUtil.checkRoleAnd("admin","super-admin");
         // 一个角色即可通过
         StpUtil.checkRoleOr("admin","super-admin1");
-        return "ok";
+        return roleList;
 
     }
 }
