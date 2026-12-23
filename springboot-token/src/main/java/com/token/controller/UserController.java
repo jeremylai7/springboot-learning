@@ -18,12 +18,12 @@ public class UserController {
     //  http://localhost:8080/user/login?username=jeremy&password=123456
     // 登录
     @GetMapping("/login")
-    public String login(String username,String password){
+    public SaTokenInfo login(String username,String password){
         if ("jeremy".equals(username) && "123456".equals(password)){
             StpUtil.login(username);
-            return "success";
+            return StpUtil.getTokenInfo();
         }
-        return "fail";
+        return null;
     }
 
     // 查询登录状态

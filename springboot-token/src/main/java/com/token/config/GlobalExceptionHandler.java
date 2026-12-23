@@ -1,5 +1,6 @@
 package com.token.config;
 
+import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.exception.NotRoleException;
 import cn.dev33.satoken.util.SaResult;
 import org.springframework.http.HttpStatus;
@@ -19,4 +20,11 @@ public class GlobalExceptionHandler {
         ex.printStackTrace();
         return SaResult.error(ex.getMessage());
     }
+
+    @ExceptionHandler(NotLoginException.class)
+    public SaResult handleException(NotLoginException ex) {
+        ex.printStackTrace();
+        return SaResult.error(ex.getMessage());
+    }
+
 }
