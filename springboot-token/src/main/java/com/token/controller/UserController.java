@@ -23,12 +23,14 @@ public class UserController {
     @GetMapping("/login")
     public SaTokenInfo login(String username,String password){
         if ("jeremy".equals(username) && "123456".equals(password)){
-            StpUtil.login(username);
+            Long id = 10001L;
+            StpUtil.login(id);
             SysUser sysUser = new SysUser();
             sysUser.setPassword("123456");
             sysUser.setUsername("jeremy");
             sysUser.setPhone("1387878999933");
             sysUser.setName("小赖");
+            sysUser.setId(id);
             AuthUserUtils.setUserInfo(sysUser);
             return StpUtil.getTokenInfo();
         }

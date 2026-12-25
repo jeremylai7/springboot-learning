@@ -14,6 +14,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class SysUser {
 
+    private Long id;
+
     private String username;
 
     private String name;
